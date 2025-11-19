@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pk_store/features/reports/screens/collection_report.dart';
+import 'package:pk_store/features/reports/screens/profit_and_loss_report.dart';
 import 'package:pk_store/features/reports/screens/sales_report.dart';
 
 class ReportsPage extends StatelessWidget {
@@ -78,6 +79,21 @@ class ReportsPage extends StatelessWidget {
                             context,
                             MaterialPageRoute(
                               builder: (context) => CollectionReportScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      _buildReportCard(
+                        context,
+                        title: 'Profit & Loss',
+                        description: 'View profit and loss analysis',
+                        icon: Icons.analytics,
+                        color: Colors.purple,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ProfitLossScreen(),
                             ),
                           );
                         },

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:pk_store/features/collections/screens/collection.dart';
 import 'package:pk_store/features/customers/screens/customers.dart';
 import 'package:pk_store/features/dashboard/screens/today_sales.dart';
+import 'package:pk_store/features/expenses/screens/expense_screen.dart';
 import 'package:pk_store/features/products/screens/products.dart';
+import 'package:pk_store/features/reports/screens/profit_and_loss_report.dart';
 import 'package:pk_store/features/reports/screens/report_screen.dart';
 import 'package:pk_store/features/sales/screens/sale_screen.dart';
 
@@ -198,6 +200,32 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => ReportsPage()),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  _buildActionButton(
+                    context,
+                    'Expenses',
+                    'Track daily business expenses',
+                    Icons.receipt_long,
+                    Colors.deepOrange,
+                    () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => ExpensesScreen()),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  _buildActionButton(
+                    context,
+                    'Profit & Loss',
+                    'View profit and loss analysis',
+                    Icons.analytics,
+                    Colors.purple,
+                    () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProfitLossScreen(),
+                      ),
                     ),
                   ),
                 ],

@@ -154,7 +154,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 13,
-                    childAspectRatio: 0.65,
+                    childAspectRatio: 0.55,
                   ),
                   itemCount: filteredProducts.length,
                   itemBuilder: (context, index) {
@@ -234,7 +234,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       ),
                                     ],
                                   ),
-                                  Spacer(),
+                                  SizedBox(height: 10,),
                                   Text(
                                     '₹${data['price']}/${unit == 'weight' ? 'kg' : 'pc'}',
                                     style: TextStyle(

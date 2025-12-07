@@ -60,7 +60,7 @@ class CustomersScreen extends StatelessWidget {
               crossAxisCount: 3,
               crossAxisSpacing: 16,
               mainAxisSpacing: 16,
-              childAspectRatio: 0.58,
+              childAspectRatio: 0.5,
             ),
             itemCount: snapshot.data!.docs.length,
             itemBuilder: (context, index) {

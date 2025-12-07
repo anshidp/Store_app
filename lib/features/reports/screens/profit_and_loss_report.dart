@@ -14,14 +14,14 @@ class ProfitLossScreen extends StatefulWidget {
 class _ProfitLossScreenState extends State<ProfitLossScreen> {
   DateTime fromDate = DateTime.now().subtract(Duration(days: 30));
   DateTime toDate = DateTime.now();
-  
+
   double totalSales = 0;
   double totalPurchases = 0;
   double totalExpenses = 0;
   double grossProfit = 0;
   double netProfit = 0;
   double profitMargin = 0;
-  
+
   Map<String, double> expenseBreakdown = {};
   bool isLoading = false;
 
@@ -35,7 +35,14 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
     setState(() => isLoading = true);
 
     final startOfDay = DateTime(fromDate.year, fromDate.month, fromDate.day);
-    final endOfDay = DateTime(toDate.year, toDate.month, toDate.day, 23, 59, 59);
+    final endOfDay = DateTime(
+      toDate.year,
+      toDate.month,
+      toDate.day,
+      23,
+      59,
+      59,
+    );
 
     try {
       // Fetch Sales
@@ -51,14 +58,14 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
       for (var doc in salesSnapshot.docs) {
         final data = doc.data();
         sales += (data['totalAmount'] ?? 0).toDouble();
-        
-        // Calculate purchase cost from items
-        final items = data['items'] as List<dynamic>? ?? [];
-        for (var item in items) {
-          // Assuming you have purchase price stored or you can set a default margin
-          // For now, we'll estimate purchase as 60% of selling price
-          purchases += (item['price'] * item['quantity'] * 0.6);
-        }
+
+        // // Calculate purchase cost from items
+        // final items = data['items'] as List<dynamic>? ?? [];
+        // for (var item in items) {
+        //   // Assuming you have purchase price stored or you can set a default margin
+        //   // For now, we'll estimate purchase as 60% of selling price
+        //   purchases += (item['price'] * item['quantity'] * 0.6);
+        // }
       }
 
       // Fetch Expenses
@@ -75,7 +82,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
         final data = doc.data();
         final amount = (data['amount'] ?? 0).toDouble();
         final category = data['category'] ?? 'Other';
-        
+
         expenses += amount;
         categoryExpenses[category] = (categoryExpenses[category] ?? 0) + amount;
       }
@@ -87,7 +94,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
 
       setState(() {
         totalSales = sales;
-        totalPurchases = purchases;
+        totalPurchases = 0;
         totalExpenses = expenses;
         grossProfit = gross;
         netProfit = net;
@@ -99,7 +106,10 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
       setState(() => isLoading = false);
       print('Error generating P&L report: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error generating report: $e'), backgroundColor: Colors.red),
+        SnackBar(
+          content: Text('Error generating report: $e'),
+          backgroundColor: Colors.red,
+        ),
       );
     }
   }
@@ -137,7 +147,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
   @override
   Widget build(BuildContext context) {
     bool isProfitable = netProfit > 0;
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -170,16 +180,28 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.calendar_today, size: 20, color: Colors.purple),
+                              Icon(
+                                Icons.calendar_today,
+                                size: 20,
+                                color: Colors.purple,
+                              ),
                               SizedBox(width: 12),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('From Date', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                                  Text(
+                                    'From Date',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
                                   SizedBox(height: 4),
                                   Text(
                                     DateFormat('dd MMM yyyy').format(fromDate),
-                                    style: TextStyle(fontWeight: FontWeight.w600),
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -200,16 +222,28 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.calendar_today, size: 20, color: Colors.purple),
+                              Icon(
+                                Icons.calendar_today,
+                                size: 20,
+                                color: Colors.purple,
+                              ),
                               SizedBox(width: 12),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('To Date', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                                  Text(
+                                    'To Date',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
                                   SizedBox(height: 4),
                                   Text(
                                     DateFormat('dd MMM yyyy').format(toDate),
-                                    style: TextStyle(fontWeight: FontWeight.w600),
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -230,7 +264,10 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                           padding: EdgeInsets.symmetric(vertical: 12),
                         ),
                         icon: Icon(Icons.analytics, color: Colors.white),
-                        label: Text('Generate Report', style: TextStyle(color: Colors.white)),
+                        label: Text(
+                          'Generate Report',
+                          style: TextStyle(color: Colors.white),
+                        ),
                         onPressed: _generateReport,
                       ),
                     ),
@@ -238,16 +275,24 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue,
-                        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: 20,
+                        ),
                       ),
                       onPressed: () {
                         setState(() {
-                          fromDate = DateTime.now().subtract(Duration(days: 30));
+                          fromDate = DateTime.now().subtract(
+                            Duration(days: 30),
+                          );
                           toDate = DateTime.now();
                         });
                         _generateReport();
                       },
-                      child: Text('This Month', style: TextStyle(color: Colors.white)),
+                      child: Text(
+                        'This Month',
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                   ],
                 ),
@@ -275,7 +320,8 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: (isProfitable ? Colors.green : Colors.red).withOpacity(0.3),
+                            color: (isProfitable ? Colors.green : Colors.red)
+                                .withOpacity(0.3),
                             blurRadius: 15,
                             offset: Offset(0, 5),
                           ),
@@ -287,7 +333,9 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                isProfitable ? Icons.trending_up : Icons.trending_down,
+                                isProfitable
+                                    ? Icons.trending_up
+                                    : Icons.trending_down,
                                 color: Colors.white,
                                 size: 32,
                               ),
@@ -313,14 +361,20 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                           ),
                           SizedBox(height: 8),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
                               'Profit Margin: ${profitMargin.toStringAsFixed(2)}%',
-                              style: TextStyle(color: Colors.white, fontSize: 14),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
                         ],
@@ -345,36 +399,44 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                               SizedBox(width: 12),
                               Expanded(
                                 child: _buildSummaryCard(
-                                  'Total Purchases',
-                                  '₹${totalPurchases.toStringAsFixed(2)}',
-                                  Icons.shopping_bag,
-                                  Colors.orange,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _buildSummaryCard(
                                   'Total Expenses',
                                   '₹${totalExpenses.toStringAsFixed(2)}',
                                   Icons.receipt,
                                   Colors.red,
                                 ),
                               ),
-                              SizedBox(width: 12),
-                              Expanded(
-                                child: _buildSummaryCard(
-                                  'Gross Profit',
-                                  '₹${grossProfit.toStringAsFixed(2)}',
-                                  Icons.attach_money,
-                                  Colors.green,
-                                ),
-                              ),
+                              // Expanded(
+                              //   child: _buildSummaryCard(
+                              //     'Total Purchases',
+                              //     '₹${totalPurchases.toStringAsFixed(2)}',
+                              //     Icons.shopping_bag,
+                              //     Colors.orange,
+                              //   ),
+                              // ),
                             ],
                           ),
+                          // SizedBox(height: 12),
+                          // Row(
+                          //   children: [
+                          //     Expanded(
+                          //       child: _buildSummaryCard(
+                          //         'Total Expenses',
+                          //         '₹${totalExpenses.toStringAsFixed(2)}',
+                          //         Icons.receipt,
+                          //         Colors.red,
+                          //       ),
+                          //     ),
+                          //     SizedBox(width: 12),
+                          //     Expanded(
+                          //       child: _buildSummaryCard(
+                          //         'Gross Profit',
+                          //         '₹${grossProfit.toStringAsFixed(2)}',
+                          //         Icons.attach_money,
+                          //         Colors.green,
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
                         ],
                       ),
                     ),
@@ -407,31 +469,56 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                                     padding: EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                       color: Colors.deepOrange[50],
-                                      borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                                      borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(12),
+                                      ),
                                     ),
                                     child: Row(
                                       children: [
                                         Expanded(
                                           flex: 3,
-                                          child: Text('Category', style: TextStyle(fontWeight: FontWeight.bold)),
+                                          child: Text(
+                                            'Category',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                         ),
                                         Expanded(
                                           flex: 2,
-                                          child: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right),
+                                          child: Text(
+                                            'Amount',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            textAlign: TextAlign.right,
+                                          ),
                                         ),
                                         Expanded(
                                           flex: 1,
-                                          child: Text('%', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right),
+                                          child: Text(
+                                            '%',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            textAlign: TextAlign.right,
+                                          ),
                                         ),
                                       ],
                                     ),
                                   ),
                                   ...expenseBreakdown.entries.map((entry) {
-                                    double percentage = totalExpenses > 0 ? (entry.value / totalExpenses) * 100 : 0;
+                                    double percentage = totalExpenses > 0
+                                        ? (entry.value / totalExpenses) * 100
+                                        : 0;
                                     return Container(
                                       padding: EdgeInsets.all(16),
                                       decoration: BoxDecoration(
-                                        border: Border(bottom: BorderSide(color: Colors.grey[200]!)),
+                                        border: Border(
+                                          bottom: BorderSide(
+                                            color: Colors.grey[200]!,
+                                          ),
+                                        ),
                                       ),
                                       child: Row(
                                         children: [
@@ -441,13 +528,18 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                                               children: [
                                                 Text(
                                                   _getCategoryIcon(entry.key),
-                                                  style: TextStyle(fontSize: 20),
+                                                  style: TextStyle(
+                                                    fontSize: 20,
+                                                  ),
                                                 ),
                                                 SizedBox(width: 8),
                                                 Expanded(
                                                   child: Text(
                                                     entry.key,
-                                                    style: TextStyle(fontWeight: FontWeight.w500),
+                                                    style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
                                                   ),
                                                 ),
                                               ],
@@ -468,14 +560,17 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                                             flex: 1,
                                             child: Text(
                                               '${percentage.toStringAsFixed(1)}%',
-                                              style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.grey[600],
+                                              ),
                                               textAlign: TextAlign.right,
                                             ),
                                           ),
                                         ],
                                       ),
                                     );
-                                  }).toList(),
+                                  }),
                                 ],
                               ),
                             ),
@@ -493,7 +588,10 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                         children: [
                           Text(
                             'Profit & Loss Statement',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           SizedBox(height: 16),
                           Container(
@@ -505,18 +603,28 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                             padding: EdgeInsets.all(20),
                             child: Column(
                               children: [
-                                _buildPLRow('Revenue (Sales)', totalSales, Colors.blue),
+                                _buildPLRow(
+                                  'Revenue (Sales)',
+                                  totalSales,
+                                  Colors.blue,
+                                ),
                                 Divider(height: 24),
-                                _buildPLRow('Less: Cost of Goods Sold', -totalPurchases, Colors.orange),
-                                SizedBox(height: 12),
-                                _buildPLRow('Gross Profit', grossProfit, Colors.green, isBold: true),
-                                Divider(height: 24),
-                                _buildPLRow('Less: Operating Expenses', -totalExpenses, Colors.red),
+                                // _buildPLRow('Less: Cost of Goods Sold', -totalPurchases, Colors.orange),
+                                // SizedBox(height: 12),
+                                // _buildPLRow('Gross Profit', grossProfit, Colors.green, isBold: true),
+                                // Divider(height: 24),
+                                _buildPLRow(
+                                  'Less: Operating Expenses',
+                                  -totalExpenses,
+                                  Colors.red,
+                                ),
                                 SizedBox(height: 12),
                                 Container(
                                   padding: EdgeInsets.all(16),
                                   decoration: BoxDecoration(
-                                    color: isProfitable ? Colors.green[50] : Colors.red[50],
+                                    color: isProfitable
+                                        ? Colors.green[50]
+                                        : Colors.red[50],
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: _buildPLRow(
@@ -543,7 +651,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
     );
   }
 
-  Widget _buildSummaryCard(String title, String value, IconData icon, Color color) {
+  Widget _buildSummaryCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -570,10 +683,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             child: Icon(icon, color: color, size: 20),
           ),
           SizedBox(height: 12),
-          Text(
-            title,
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-          ),
+          Text(title, style: TextStyle(fontSize: 12, color: Colors.grey[600])),
           SizedBox(height: 4),
           Text(
             value,
@@ -588,7 +698,13 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
     );
   }
 
-  Widget _buildPLRow(String label, double amount, Color color, {bool isBold = false, bool isLarge = false}) {
+  Widget _buildPLRow(
+    String label,
+    double amount,
+    Color color, {
+    bool isBold = false,
+    bool isLarge = false,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

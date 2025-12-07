@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:pk_store/features/sales/screens/invoice_screen.dart';
 
 class SalesScreen extends StatefulWidget {
   const SalesScreen({super.key});
@@ -36,6 +37,7 @@ class _SalesScreenState extends State<SalesScreen> {
     double pendingAmount = finalTotal - paidAmount;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: Text('New Sale', style: TextStyle(fontWeight: FontWeight.w600)),
       ),
@@ -197,7 +199,11 @@ class _SalesScreenState extends State<SalesScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  icon: Icon(Icons.add_shopping_cart, size: 24),
+                  icon: Icon(
+                    Icons.add_shopping_cart,
+                    size: 24,
+                    color: Colors.white,
+                  ),
                   label: Text(
                     'Add Products',
                     style: TextStyle(
@@ -501,7 +507,9 @@ class _SalesScreenState extends State<SalesScreen> {
     }
     String invoiceId = 'INV-${DateTime.now().millisecondsSinceEpoch}';
     try {
-      await FirebaseFirestore.instance.collection('sales').add({
+      final doc = FirebaseFirestore.instance.collection('sales').doc();
+
+      doc.set({
         'invoiceId': invoiceId,
         'customerId': selectedCustomerId,
         'customerName': selectedCustomerName ?? 'Walk-in',
@@ -527,14 +535,30 @@ class _SalesScreenState extends State<SalesScreen> {
           'date': DateTime.now(),
         });
       }
-
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => InvoiceDetailsScreen(
+            saleId: doc.id,
+            saleData: {
+              'invoiceId': invoiceId,
+              'customerId': selectedCustomerId,
+              'customerName': selectedCustomerName ?? 'Walk-in',
+              'totalAmount': finalTotal,
+              'paidAmount': paidAmount,
+              'pendingAmount': pendingAmount,
+              'items': cartItems,
+              'date': Timestamp.now(),
+            },
+          ),
+        ),
+      );
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Sale completed successfully'),
           backgroundColor: Colors.green,
         ),
       );
-      Navigator.pop(context);
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
@@ -652,10 +676,10 @@ class _SelectProductScreenState extends State<SelectProductScreen> {
                 return GridView.builder(
                   padding: EdgeInsets.all(20),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
+                    crossAxisCount: 2,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 13,
-                    childAspectRatio: 0.58,
+                    childAspectRatio: 0.7,
                   ),
                   itemCount: products.length,
                   itemBuilder: (context, index) {

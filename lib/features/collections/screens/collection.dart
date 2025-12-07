@@ -259,7 +259,6 @@ class CollectionScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                         
                           Text(
                             '₹${totalPendingAmount.toStringAsFixed(2)}',
                             style: TextStyle(

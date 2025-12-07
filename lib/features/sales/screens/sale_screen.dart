@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:pk_store/features/customers/screens/customers.dart';
 import 'package:pk_store/features/sales/screens/invoice_screen.dart';
 
 class SalesScreen extends StatefulWidget {
@@ -187,52 +188,79 @@ class _SalesScreenState extends State<SalesScreen> {
               ),
             ),
             // Add Product Button
-            Container(
-              padding: EdgeInsets.all(16),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.indigo,
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  icon: Icon(
-                    Icons.add_shopping_cart,
-                    size: 24,
-                    color: Colors.white,
-                  ),
-                  label: Text(
-                    'Add Products',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => SelectProductScreen(
-                        onProductSelected: (productId, data, quantity) {
-                          setState(() {
-                            cartItems.add({
-                              'productId': productId,
-                              'name': data['name'],
-                              'price': data['price'].toDouble(),
-                              'quantity': quantity,
-                              'unit': data['unit'] ?? 'qty',
-                            });
-                          });
-                        },
+            Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Container(
+                    padding: EdgeInsets.all(16),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.indigo,
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        icon: Icon(
+                          Icons.add_shopping_cart,
+                          size: 24,
+                          color: Colors.white,
+                        ),
+                        label: Text(
+                          'Add Products',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SelectProductScreen(
+                              onProductSelected: (productId, data, quantity) {
+                                setState(() {
+                                  cartItems.add({
+                                    'productId': productId,
+                                    'name': data['name'],
+                                    'price': data['price'].toDouble(),
+                                    'quantity': quantity,
+                                    'unit': data['unit'] ?? 'qty',
+                                  });
+                                });
+                              },
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+                Expanded(
+                  flex: 2,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green.shade400,
+                    ),
+                    label: Text(
+                      "Add customer",
+                      style: TextStyle(fontSize: 14, color: Colors.white),
+                    ),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AddEditCustomerScreen(),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10),
+              ],
             ),
+
             // Cart Items
             Expanded(
               child: cartItems.isEmpty
@@ -245,7 +273,7 @@ class _SalesScreenState extends State<SalesScreen> {
                             size: 80,
                             color: Colors.grey[300],
                           ),
-                          SizedBox(height: 16),
+                          SizedBox(height: 10),
                           Text(
                             'Cart is empty',
                             style: TextStyle(
@@ -1100,50 +1128,78 @@ class _SelectCustomerScreenState extends State<SelectCustomerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFFF9FAFB),
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
         title: Text(
           'Select Customer',
-          style: TextStyle(fontWeight: FontWeight.w600),
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 20,
+            color: Color(0xFF1F2937),
+          ),
         ),
+        iconTheme: IconThemeData(color: Color(0xFF1F2937)),
       ),
       body: Column(
         children: [
-          // Search Bar
+          // Modern Search Bar
           Container(
-            padding: EdgeInsets.all(16),
-            color: Colors.white,
-            child: TextField(
-              controller: searchController,
-              decoration: InputDecoration(
-                hintText: 'Search customers...',
-                prefixIcon: Icon(Icons.search, color: Colors.indigo),
-                suffixIcon: searchQuery.isNotEmpty
-                    ? IconButton(
-                        icon: Icon(Icons.clear, color: Colors.grey),
-                        onPressed: () {
-                          setState(() {
-                            searchController.clear();
-                            searchQuery = '';
-                          });
-                        },
-                      )
-                    : null,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey[300]!),
+            padding: EdgeInsets.fromLTRB(20, 16, 20, 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 10,
+                  offset: Offset(0, 2),
                 ),
-                filled: true,
-                fillColor: Colors.grey[50],
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
+              ],
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Color(0xFFF3F4F6),
+                borderRadius: BorderRadius.circular(16),
               ),
-              onChanged: (value) {
-                setState(() {
-                  searchQuery = value.toLowerCase();
-                });
-              },
+              child: TextField(
+                controller: searchController,
+                style: TextStyle(fontSize: 16, color: Color(0xFF1F2937)),
+                decoration: InputDecoration(
+                  hintText: 'Search by name or phone...',
+                  hintStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 15),
+                  prefixIcon: Icon(
+                    Icons.search_rounded,
+                    color: Color(0xFF6B7280),
+                    size: 22,
+                  ),
+                  suffixIcon: searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: Icon(
+                            Icons.close_rounded,
+                            color: Color(0xFF9CA3AF),
+                            size: 20,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              searchController.clear();
+                              searchQuery = '';
+                            });
+                          },
+                        )
+                      : null,
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                ),
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value.toLowerCase();
+                  });
+                },
+              ),
             ),
           ),
           // Customer List
@@ -1154,24 +1210,47 @@ class _SelectCustomerScreenState extends State<SelectCustomerScreen> {
                   .snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
+                  return Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Color(0xFF6366F1),
+                      ),
+                    ),
+                  );
                 }
                 if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
                   return Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.people_outline,
-                          size: 80,
-                          color: Colors.grey[300],
+                        Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF3F4F6),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.people_outline_rounded,
+                            size: 60,
+                            color: Color(0xFF9CA3AF),
+                          ),
                         ),
-                        SizedBox(height: 16),
+                        SizedBox(height: 24),
                         Text(
                           'No customers found',
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey[600],
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF374151),
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Add your first customer to get started',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Color(0xFF9CA3AF),
                           ),
                         ),
                       ],
@@ -1194,25 +1273,34 @@ class _SelectCustomerScreenState extends State<SelectCustomerScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.search_off,
-                          size: 80,
-                          color: Colors.grey[300],
+                        Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF3F4F6),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.search_off_rounded,
+                            size: 60,
+                            color: Color(0xFF9CA3AF),
+                          ),
                         ),
-                        SizedBox(height: 16),
+                        SizedBox(height: 24),
                         Text(
-                          'No customers match your search',
+                          'No results found',
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey[600],
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF374151),
                           ),
                         ),
                         SizedBox(height: 8),
                         Text(
-                          'Try a different search term',
+                          'Try searching with a different term',
                           style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[500],
+                            fontSize: 15,
+                            color: Color(0xFF9CA3AF),
                           ),
                         ),
                       ],
@@ -1221,55 +1309,127 @@ class _SelectCustomerScreenState extends State<SelectCustomerScreen> {
                 }
 
                 return ListView.builder(
-                  padding: EdgeInsets.all(16),
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   itemCount: filteredCustomers.length,
                   itemBuilder: (context, index) {
                     final customer = filteredCustomers[index];
                     final data = customer.data() as Map<String, dynamic>;
+                    final name = data['name'] ?? 'Unknown';
+                    final phone = data['phone'];
 
-                    return Card(
+                    // Generate consistent color based on name
+                    final colors = [
+                      [
+                        Color(0xFF6366F1),
+                        Color(0xFF8B5CF6),
+                      ], // Indigo to Purple
+                      [Color(0xFF3B82F6), Color(0xFF06B6D4)], // Blue to Cyan
+                      [Color(0xFFEC4899), Color(0xFFF43F5E)], // Pink to Rose
+                      [Color(0xFF10B981), Color(0xFF14B8A6)], // Green to Teal
+                      [Color(0xFFF59E0B), Color(0xFFF97316)], // Amber to Orange
+                    ];
+                    final colorPair =
+                        colors[name.hashCode.abs() % colors.length];
+
+                    return Container(
                       margin: EdgeInsets.only(bottom: 12),
-                      elevation: 2,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.06),
+                            blurRadius: 20,
+                            offset: Offset(0, 4),
+                            spreadRadius: -2,
+                          ),
+                        ],
                       ),
-                      child: ListTile(
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.indigo,
-                          radius: 24,
-                          child: Text(
-                            (data['name'] ?? 'U')[0].toUpperCase(),
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () {
+                            widget.onSelect(customer.id, name);
+                            Navigator.pop(context);
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Row(
+                              children: [
+                                // Modern Avatar with Initial
+                                Container(
+                                  width: 56,
+                                  height: 56,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: LinearGradient(
+                                      colors: colorPair,
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: colorPair[0].withOpacity(0.3),
+                                        blurRadius: 12,
+                                        offset: Offset(0, 4),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      name.isNotEmpty
+                                          ? name[0].toUpperCase()
+                                          : '?',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 16),
+
+                                // Text Content
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        name,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 17,
+                                          color: Color(0xFF1F2937),
+                                          letterSpacing: 0.1,
+                                        ),
+                                      ),
+                                     
+                                    ],
+                                  ),
+                                ),
+
+                                // Modern chevron with subtle background
+                                Container(
+                                  width: 32,
+                                  height: 32,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFF3F4F6),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.arrow_forward_ios_rounded,
+                                    color: Color(0xFF9CA3AF),
+                                    size: 14,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        title: Text(
-                          data['name'] ?? 'Unknown',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                          ),
-                        ),
-
-                        trailing: Icon(
-                          Icons.arrow_forward_ios,
-                          size: 16,
-                          color: Colors.grey[400],
-                        ),
-                        onTap: () {
-                          widget.onSelect(
-                            customer.id,
-                            data['name'] ?? 'Unknown',
-                          );
-                          Navigator.pop(context);
-                        },
                       ),
                     );
                   },

@@ -12,58 +12,122 @@ class ProductsScreen extends StatefulWidget {
 class _ProductsScreenState extends State<ProductsScreen> {
   String searchQuery = '';
   final searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFFF9FAFB),
       appBar: AppBar(
-        title: Text('Products', style: TextStyle(fontWeight: FontWeight.w600)),
+        elevation: 0,
+        backgroundColor: Colors.white,
+        title: Text(
+          'Products',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 20,
+            color: Color(0xFF1F2937),
+          ),
+        ),
         actions: [
-          IconButton(
-            icon: Icon(Icons.add_circle),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => AddEditProductScreen()),
+          Container(
+            margin: EdgeInsets.only(right: 16),
+            child: Material(
+              color: Color(0xFF6366F1),
+              borderRadius: BorderRadius.circular(12),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AddEditProductScreen(),
+                  ),
+                ),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Row(
+                    children: [
+                      Icon(Icons.add_rounded, color: Colors.white, size: 20),
+                      SizedBox(width: 4),
+                      Text(
+                        'Add',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ],
       ),
       body: Column(
         children: [
+          // Modern Search Bar
           Container(
-            padding: EdgeInsets.all(16),
-            color: Colors.white,
-            child: TextField(
-              controller: searchController,
-              decoration: InputDecoration(
-                hintText: 'Search Products...',
-                prefixIcon: Icon(Icons.search, color: Colors.indigo),
-                suffixIcon: searchQuery.isNotEmpty
-                    ? IconButton(
-                        icon: Icon(Icons.clear, color: Colors.grey),
-                        onPressed: () {
-                          setState(() {
-                            searchController.clear();
-                            searchQuery = '';
-                          });
-                        },
-                      )
-                    : null,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey[300]!),
+            padding: EdgeInsets.fromLTRB(20, 16, 20, 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 10,
+                  offset: Offset(0, 2),
                 ),
-                filled: true,
-                fillColor: Colors.grey[50],
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
+              ],
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Color(0xFFF3F4F6),
+                borderRadius: BorderRadius.circular(16),
               ),
-              onChanged: (value) {
-                setState(() {
-                  searchQuery = value.toLowerCase();
-                });
-              },
+              child: TextField(
+                controller: searchController,
+                style: TextStyle(fontSize: 16, color: Color(0xFF1F2937)),
+                decoration: InputDecoration(
+                  hintText: 'Search products...',
+                  hintStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 15),
+                  prefixIcon: Icon(
+                    Icons.search_rounded,
+                    color: Color(0xFF6B7280),
+                    size: 22,
+                  ),
+                  suffixIcon: searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: Icon(
+                            Icons.close_rounded,
+                            color: Color(0xFF9CA3AF),
+                            size: 20,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              searchController.clear();
+                              searchQuery = '';
+                            });
+                          },
+                        )
+                      : null,
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                ),
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value.toLowerCase();
+                  });
+                },
+              ),
             ),
           ),
           Expanded(
@@ -73,7 +137,13 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   .snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
+                  return Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Color(0xFF6366F1),
+                      ),
+                    ),
+                  );
                 }
 
                 if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
@@ -81,23 +151,58 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.inventory_2_outlined,
-                          size: 80,
-                          color: Colors.grey[300],
+                        Container(
+                          width: 140,
+                          height: 140,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF3F4F6),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.inventory_2_outlined,
+                            size: 70,
+                            color: Color(0xFF9CA3AF),
+                          ),
                         ),
-                        SizedBox(height: 16),
+                        SizedBox(height: 24),
                         Text(
-                          'No products found',
+                          'No products yet',
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey[600],
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF374151),
                           ),
                         ),
                         SizedBox(height: 8),
+                        Text(
+                          'Add your first product to get started',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Color(0xFF9CA3AF),
+                          ),
+                        ),
+                        SizedBox(height: 32),
                         ElevatedButton.icon(
-                          icon: Icon(Icons.add),
-                          label: Text('Add Product'),
+                          icon: Icon(Icons.add_rounded),
+                          label: Text(
+                            'Add Product',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Color(0xFF6366F1),
+                            foregroundColor: Colors.white,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 32,
+                              vertical: 16,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            elevation: 0,
+                          ),
                           onPressed: () => Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -113,7 +218,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
                 final filteredProducts = snapshot.data!.docs.where((product) {
                   final data = product.data() as Map<String, dynamic>;
                   final name = (data['name'] ?? '').toLowerCase();
-
                   return searchQuery.isEmpty || name.contains(searchQuery);
                 }).toList();
 
@@ -122,25 +226,34 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.search_off,
-                          size: 80,
-                          color: Colors.grey[300],
+                        Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF3F4F6),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.search_off_rounded,
+                            size: 60,
+                            color: Color(0xFF9CA3AF),
+                          ),
                         ),
-                        SizedBox(height: 16),
+                        SizedBox(height: 24),
                         Text(
-                          'No Product match your search',
+                          'No results found',
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey[600],
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF374151),
                           ),
                         ),
                         SizedBox(height: 8),
                         Text(
-                          'Try a different search term',
+                          'Try searching with a different term',
                           style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[500],
+                            fontSize: 15,
+                            color: Color(0xFF9CA3AF),
                           ),
                         ),
                       ],
@@ -152,9 +265,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   padding: EdgeInsets.all(20),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 13,
-                    childAspectRatio: 0.55,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 0.64,
                   ),
                   itemCount: filteredProducts.length,
                   itemBuilder: (context, index) {
@@ -164,116 +277,178 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     String unit = data['unit'] ?? 'qty';
                     String unitLabel = unit == 'weight' ? 'kg' : 'pcs';
 
+                    // Color scheme based on stock status
+                    final gradientColors = isLowStock
+                        ? [Color(0xFFEF4444), Color(0xFFF87171)]
+                        : [Color(0xFF6366F1), Color(0xFF8B5CF6)];
+
                     return Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isLowStock
-                              ? Colors.red[300]!
-                              : Colors.grey[300]!,
-                        ),
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.06),
+                            blurRadius: 20,
+                            offset: Offset(0, 4),
+                            spreadRadius: -2,
+                          ),
+                        ],
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Product Image/Icon Area with Gradient
                           Container(
-                            height: 100,
+                            height: 60,
                             decoration: BoxDecoration(
-                              color: isLowStock
-                                  ? Colors.red[50]
-                                  : Colors.indigo[50],
+                              gradient: LinearGradient(
+                                colors: gradientColors,
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
                               borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(12),
+                                top: Radius.circular(20),
                               ),
                             ),
-                            child: Center(
-                              child: Icon(
-                                unit == 'weight'
-                                    ? Icons.scale
-                                    : Icons.inventory_2,
-                                size: 50,
-                                color: isLowStock
-                                    ? Colors.red[300]
-                                    : Colors.indigo[300],
-                              ),
+                            child: Stack(
+                              children: [
+                                Center(
+                                  child: Icon(
+                                    unit == 'weight'
+                                        ? Icons.scale_rounded
+                                        : Icons.inventory_2_rounded,
+                                    size: 26,
+                                    color: Colors.white.withOpacity(0.9),
+                                  ),
+                                ),
+                                // Low Stock Badge
+                                if (isLowStock)
+                                  Positioned(
+                                    top: 12,
+                                    right: 12,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(20),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(
+                                              0.1,
+                                            ),
+                                            blurRadius: 8,
+                                          ),
+                                        ],
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.warning_rounded,
+                                            size: 14,
+                                            color: Color(0xFFEF4444),
+                                          ),
+                                          SizedBox(width: 4),
+                                          Text(
+                                            'Low',
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
+                                              color: Color(0xFFEF4444),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
+                          // Product Details
                           Expanded(
                             child: Padding(
-                              padding: EdgeInsets.all(12),
+                              padding: EdgeInsets.all(16),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     data['name'] ?? 'Unknown',
                                     style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16,
+                                      color: Color(0xFF1F2937),
+                                      letterSpacing: 0.1,
                                     ),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  SizedBox(height: 4),
+                                  SizedBox(height: 6),
                                   Row(
                                     children: [
                                       Icon(
-                                        unit == 'weight'
-                                            ? Icons.monitor_weight
-                                            : Icons.inventory,
-                                        size: 12,
-                                        color: Colors.grey[600],
+                                        Icons.category_rounded,
+                                        size: 14,
+                                        color: Color(0xFF9CA3AF),
                                       ),
                                       SizedBox(width: 4),
-                                      Text(
-                                        data['category'] ?? 'N/A',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey[600],
+                                      Expanded(
+                                        child: Text(
+                                          data['category'] ?? 'N/A',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            color: Color(0xFF6B7280),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ],
                                   ),
-                                  SizedBox(height: 10,),
+                                  SizedBox(height: 12),
                                   Text(
                                     '₹${data['price']}/${unit == 'weight' ? 'kg' : 'pc'}',
                                     style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.indigo,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF6366F1),
+                                      letterSpacing: 0.2,
                                     ),
                                   ),
-                                  SizedBox(height: 8),
+                                  SizedBox(height: 10),
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
+                                      horizontal: 10,
+                                      vertical: 6,
                                     ),
                                     decoration: BoxDecoration(
                                       color: isLowStock
-                                          ? Colors.red[50]
-                                          : Colors.green[50],
-                                      borderRadius: BorderRadius.circular(4),
+                                          ? Color(0xFFFEF2F2)
+                                          : Color(0xFFF0FDF4),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(
-                                          Icons.inventory,
-                                          size: 12,
+                                          Icons.inventory_rounded,
+                                          size: 14,
                                           color: isLowStock
-                                              ? Colors.red
-                                              : Colors.green[800],
+                                              ? Color(0xFFEF4444)
+                                              : Color(0xFF10B981),
                                         ),
-                                        SizedBox(width: 4),
+                                        SizedBox(width: 5),
                                         Text(
-                                          'Stock: ${data['stock']} $unitLabel',
+                                          '${data['stock']} $unitLabel',
                                           style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             color: isLowStock
-                                                ? Colors.red
-                                                : Colors.green[800],
-                                            fontWeight: FontWeight.w600,
+                                                ? Color(0xFFEF4444)
+                                                : Color(0xFF10B981),
+                                            fontWeight: FontWeight.w700,
                                           ),
                                         ),
                                       ],
@@ -283,58 +458,74 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               ),
                             ),
                           ),
+                          // Action Buttons
                           Container(
                             decoration: BoxDecoration(
                               border: Border(
-                                top: BorderSide(color: Colors.grey[300]!),
+                                top: BorderSide(
+                                  color: Color(0xFFF3F4F6),
+                                  width: 1.5,
+                                ),
                               ),
                             ),
                             child: Row(
                               children: [
                                 Expanded(
-                                  child: InkWell(
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            AddEditProductScreen(
-                                              productId: product.id,
-                                              productData: data,
-                                            ),
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(20),
                                       ),
-                                    ),
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 10,
+                                      onTap: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              AddEditProductScreen(
+                                                productId: product.id,
+                                                productData: data,
+                                              ),
+                                        ),
                                       ),
-                                      child: Icon(
-                                        Icons.edit,
-                                        size: 18,
-                                        color: Colors.blue,
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 14,
+                                        ),
+                                        child: Icon(
+                                          Icons.edit_rounded,
+                                          size: 20,
+                                          color: Color(0xFF3B82F6),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                                 Container(
-                                  width: 1,
+                                  width: 1.5,
                                   height: 30,
-                                  color: Colors.grey[300],
+                                  color: Color(0xFFF3F4F6),
                                 ),
                                 Expanded(
-                                  child: InkWell(
-                                    onTap: () => _deleteProduct(
-                                      context,
-                                      product.id,
-                                      data['name'] ?? 'this product',
-                                    ),
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 10,
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.only(
+                                        bottomRight: Radius.circular(20),
                                       ),
-                                      child: Icon(
-                                        Icons.delete,
-                                        size: 18,
-                                        color: Colors.red,
+                                      onTap: () => _deleteProduct(
+                                        context,
+                                        product.id,
+                                        data['name'] ?? 'this product',
+                                      ),
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 14,
+                                        ),
+                                        child: Icon(
+                                          Icons.delete_rounded,
+                                          size: 20,
+                                          color: Color(0xFFEF4444),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -363,17 +554,45 @@ class _ProductsScreenState extends State<ProductsScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Confirm Delete'),
-        content: Text('Are you sure you want to delete "$productName"?'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(
+          'Delete Product',
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF1F2937),
+          ),
+        ),
+        content: Text(
+          'Are you sure you want to delete "$productName"?',
+          style: TextStyle(color: Color(0xFF6B7280), fontSize: 15, height: 1.5),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('Cancel'),
+            style: TextButton.styleFrom(
+              foregroundColor: Color(0xFF6B7280),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            ),
+            child: Text(
+              'Cancel',
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+            ),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Color(0xFFEF4444),
+              foregroundColor: Colors.white,
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 0,
+            ),
             onPressed: () => Navigator.pop(context, true),
-            child: Text('Delete'),
+            child: Text(
+              'Delete',
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+            ),
           ),
         ],
       ),
@@ -387,13 +606,32 @@ class _ProductsScreenState extends State<ProductsScreen> {
             .delete();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Product deleted successfully'),
-            backgroundColor: Colors.green,
+            content: Text(
+              'Product deleted successfully',
+              style: TextStyle(fontWeight: FontWeight.w500),
+            ),
+            backgroundColor: Color(0xFF10B981),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            margin: EdgeInsets.all(16),
           ),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          SnackBar(
+            content: Text(
+              'Error: $e',
+              style: TextStyle(fontWeight: FontWeight.w500),
+            ),
+            backgroundColor: Color(0xFFEF4444),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            margin: EdgeInsets.all(16),
+          ),
         );
       }
     }
@@ -414,7 +652,7 @@ class AddEditProductScreen extends StatefulWidget {
 class _AddEditProductScreenState extends State<AddEditProductScreen> {
   final _formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
-  final categoryController = TextEditingController();
+  // final categoryController = TextEditingController();
   final priceController = TextEditingController();
   final stockController = TextEditingController();
   String selectedUnit = 'qty'; // Default to quantity
@@ -424,7 +662,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     super.initState();
     if (widget.productData != null) {
       nameController.text = widget.productData!['name'] ?? '';
-      categoryController.text = widget.productData!['category'] ?? '';
+      // categoryController.text = widget.productData!['category'] ?? '';
       priceController.text = widget.productData!['price']?.toString() ?? '';
       stockController.text = widget.productData!['stock']?.toString() ?? '';
       selectedUnit = widget.productData!['unit'] ?? 'qty';
@@ -475,29 +713,8 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               SizedBox(height: 20),
 
               // Category
-              Text(
-                'Category',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                controller: categoryController,
-                decoration: InputDecoration(
-                  hintText: 'Enter category',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  filled: true,
-                  fillColor: Colors.grey[50],
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter category';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(height: 20),
+
+              // SizedBox(height: 20),
 
               // Unit Selection
               Text(
@@ -683,7 +900,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
       try {
         final productData = {
           'name': nameController.text.trim(),
-          'category': categoryController.text.trim(),
+          // 'category': categoryController.text.trim(),
           'price': double.parse(priceController.text),
           'stock': double.parse(stockController.text),
           'unit': selectedUnit,
@@ -730,7 +947,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
   @override
   void dispose() {
     nameController.dispose();
-    categoryController.dispose();
+    // categoryController.dispose();
     priceController.dispose();
     stockController.dispose();
     super.dispose();
